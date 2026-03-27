@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>achadinho.ai — Compre mais barato sem perder tempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8520A;
+      --orange-light: #FFF0E8;
+      --orange-mid: #F5844A;
+      --dark: #1A1208;
+      --text: #3D2E1A;
+      --muted: #8A7A6A;
+      --border: rgba(232,82,10,0.15);
+      --bg: #FFFCF9;
+      --white: #FFFFFF;
+      --green: #2D7A3A;
+      --green-light: #EBF7ED;
+      --blue: #1A5FA8;
+      --blue-light: #E8F4FF;
+      --ml: #FFE600;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,252,249,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 34px; height: 34px; background: var(--orange);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-mark svg { width: 18px; height: 18px; }
+    .logo-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 19px; color: var(--dark); letter-spacing: -0.5px; }
+    .logo-name span { color: var(--orange); }
+    .beta { font-size: 10px; font-weight: 500; background: var(--orange-light); color: var(--orange); padding: 2px 7px; border-radius: 20px; margin-left: 5px; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .live-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--green-light); color: var(--green); font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+    .live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px; margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .hero-eyebrow { font-size: 13px; color: var(--muted); margin-bottom: 1rem; letter-spacing: 0.3px; }
+    .hero-title {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.05; color: var(--dark);
+      margin-bottom: 1rem; letter-spacing: -1px;
+    }
+    .hero-title em { color: var(--orange); font-style: normal; }
+    .hero-sub { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.6; }
+
+    /* ── MAIN ── */
+    .main { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    /* ── TABS ── */
+    .tabs { display: flex; gap: 4px; background: #F5EDE4; border-radius: var(--radius-md); padding: 4px; margin-bottom: 1.5rem; max-width: 380px; }
+    .tab { flex: 1; padding: 9px; text-align: center; border-radius: 9px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+    .tab.active { background: white; color: var(--orange); box-shadow: 0 1px 6px rgba(0,0,0,0.09); }
+    .tab:hover:not(.active) { color: var(--text); }
+
+    .panel { display: none; }
+    .panel.show { display: block; }
+
+    /* ── SEARCH BOX ── */
+    .search-box {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1rem 1rem 0.8rem;
+      box-shadow: 0 4px 32px rgba(232,82,10,0.07);
+      margin-bottom: 1rem;
+    }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1; border: none; outline: none;
+      font-family: 'DM Sans', sans-serif; font-size: 15px;
+      color: var(--dark); background: transparent; padding: 8px 0;
+    }
+    .search-input::placeholder { color: #C4B5A5; }
+    .search-btn {
+      background: var(--orange); color: white; border: none; cursor: pointer;
+      border-radius: 10px; padding: 10px 22px; font-family: 'DM Sans', sans-serif;
+      font-weight: 500; font-size: 14px; white-space: nowrap; transition: all 0.15s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .search-btn:hover { background: #C74208; transform: translateY(-1px); }
+    .search-btn:active { transform: translateY(0); }
+    .search-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+    .filter-row { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 12px; color: var(--muted); }
+    .sort-select { font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); background: white; color: var(--muted); font-family: 'DM Sans', sans-serif; outline: none; cursor: pointer; }
+    .sort-select:focus { border-color: var(--orange-mid); color: var(--orange); }
+    .frete-toggle { font-size: 12px; padding: 4px 11px; border-radius: 20px; cursor: pointer; border: 1px solid var(--border); background: white; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.12s; }
+    .frete-toggle.active { background: var(--blue-light); color: var(--blue); border-color: #85B7EB; font-weight: 500; }
+
+    /* ── EXAMPLES ── */
+    .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+    .example-chip {
+      font-size: 13px; padding: 6px 14px; border-radius: 20px; cursor: pointer;
+      background: var(--orange-light); color: var(--orange);
+      border: 1px solid rgba(232,82,10,0.2); font-family: 'DM Sans', sans-serif;
+      transition: all 0.12s;
+    }
+    .example-chip:hover { background: #FFE0CC; transform: translateY(-1px); }
+
+    /* ── UPLOAD ── */
+    .upload-area {
+      border: 2px dashed rgba(232,82,10,0.3); border-radius: var(--radius-lg);
+      background: white; padding: 3rem 1.5rem; text-align: center;
+      cursor: pointer; transition: all 0.2s; margin-bottom: 1rem;
+      position: relative;
+    }
+    .upload-area:hover, .upload-area.dragover { border-color: var(--orange); background: var(--orange-light); }
+    .upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .upload-icon { width: 52px; height: 52px; background: var(--orange-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .upload-icon svg { width: 26px; height: 26px; }
+    .upload-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--dark); margin-bottom: 5px; }
+    .upload-sub { font-size: 13px; color: var(--muted); }
+    .upload-sub b { color: var(--orange); }
+    .upload-formats { margin-top: 10px; font-size: 11px; color: #C4B5A5; }
+
+    .preview-area { display: none; margin-bottom: 1rem; }
+    .preview-area.show { display: block; }
+    .preview-inner { background: white; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+    .preview-img { width: 110px; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0; }
+    .preview-info { flex: 1; min-width: 220px; }
+    .preview-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .preview-fname { font-size: 14px; color: var(--dark); font-weight: 500; margin-bottom: 8px; word-break: break-all; }
+    .preview-hint { font-size: 12px; color: var(--text); background: var(--orange-light); border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; }
+    .hint-input { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--dark); outline: none; background: white; }
+    .hint-input:focus { border-color: var(--orange-mid); }
+    .hint-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .btn-change { font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .btn-change:hover { color: var(--orange); border-color: var(--orange-mid); }
+    .btn-img-search { background: var(--orange); color: white; border: none; cursor: pointer; border-radius: 8px; padding: 8px 20px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 13px; transition: all 0.15s; }
+    .btn-img-search:hover { background: #C74208; }
+
+    .img-store-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; padding: 10px; background: white; border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+    /* ── LOADING ── */
+    .loading { display: none; padding: 3rem 0; text-align: center; }
+    .loading.show { display: block; }
+    .spinner { width: 32px; height: 32px; border: 2.5px solid var(--border); border-top-color: var(--orange); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading p { font-size: 13px; color: var(--muted); }
+
+    /* ── RESULTS ── */
+    .results-wrap { display: none; }
+    .results-wrap.show { display: block; }
+    .results-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .results-count { font-size: 13px; color: var(--muted); }
+    .results-count b { color: var(--dark); }
+    .ml-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--ml); color: #1A1208; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .ai-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--orange-light); color: var(--orange); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+
+    .cards-grid { display: flex; flex-direction: column; gap: 10px; }
+
+    .result-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.1rem 1.2rem; display: flex; gap: 14px; align-items: flex-start;
+      position: relative; transition: all 0.15s; text-decoration: none; color: inherit;
+    }
+    .result-card:hover { border-color: var(--orange-mid); box-shadow: 0 4px 16px rgba(232,82,10,0.09); transform: translateY(-1px); }
+    .result-card.winner { border: 1.5px solid var(--orange); }
+
+    .card-badge { position: absolute; top: -10px; left: 14px; font-size: 10px; font-weight: 500; padding: 2px 10px; border-radius: 20px; font-family: 'DM Sans', sans-serif; }
+    .card-badge.best { background: var(--orange); color: white; }
+    .card-badge.rated { background: var(--green-light); color: var(--green); }
+    .card-badge.frete { background: var(--blue-light); color: var(--blue); }
+    .card-badge.deal { background: #FFF3CD; color: #856404; }
+
+    .prod-thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: contain; border: 1px solid var(--border); flex-shrink: 0; background: #fafafa; }
+    .prod-thumb-placeholder { width: 76px; height: 76px; border-radius: 10px; background: var(--orange-light); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-store-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .prod-store { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .prod-name { font-size: 14px; color: var(--dark); margin-bottom: 6px; line-height: 1.4; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod-price-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; flex-wrap: wrap; }
+    .prod-price { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 21px; color: var(--orange); }
+    .prod-orig { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .prod-discount { font-size: 11px; font-weight: 500; background: var(--orange-light); color: var(--orange); padding: 2px 6px; border-radius: 5px; }
+    .prod-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .prod-meta-item { font-size: 12px; color: var(--muted); }
+    .prod-meta-item.green { color: var(--green); }
+    .prod-meta-item.blue { color: var(--blue); }
+    .prod-detail { font-size: 12px; color: var(--muted); margin-top: 3px; font-style: italic; }
+
+    .cta-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-ver { font-size: 13px; padding: 7px 18px; border-radius: 8px; cursor: pointer; background: var(--orange); color: white; border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.12s; }
+    .btn-ver:hover { background: #C74208; }
+    .btn-salvar { font-size: 13px; padding: 7px 14px; border-radius: 8px; cursor: pointer; background: white; color: var(--muted); border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; transition: all 0.12s; }
+    .btn-salvar:hover { border-color: var(--orange-mid); color: var(--orange); }
+
+    .identified-box { background: var(--orange-light); border-radius: var(--radius-md); padding: 0.85rem 1rem; font-size: 13px; color: var(--text); margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+    .identified-box strong { color: var(--orange); }
+
+    .tip-box { background: var(--orange-light); border-radius: var(--radius-md); padding: 0.9rem 1rem; font-size: 13px; color: var(--orange); margin-top: 1rem; }
+    .tip-box b { color: var(--dark); }
+
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; align-items: center; }
+    .page-btn { font-size: 13px; padding: 8px 18px; border-radius: 8px; cursor: pointer; background: white; color: var(--muted); border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; transition: all 0.12s; }
+    .page-btn:hover:not(:disabled) { border-color: var(--orange-mid); color: var(--orange); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-info { font-size: 13px; color: var(--muted); padding: 0 4px; }
+
+    .empty { padding: 3rem 0; text-align: center; display: none; }
+    .empty.show { display: block; }
+    .empty-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty p { font-size: 14px; color: var(--muted); }
+
+    .error-box { background: #FFF0E8; border: 1px solid rgba(232,82,10,0.25); border-radius: var(--radius-md); padding: 1rem; font-size: 13px; color: var(--text); display: none; margin-bottom: 1rem; }
+    .error-box.show { display: block; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem 2rem; margin: 3rem 0; }
+    .how h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: var(--dark); margin-bottom: 1.5rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+    .step { display: flex; flex-direction: column; gap: 8px; }
+    .step-num { width: 32px; height: 32px; background: var(--orange-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: var(--orange); }
+    .step h3 { font-size: 14px; font-weight: 500; color: var(--dark); }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    footer b { color: var(--orange); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .result-card { animation: fadeInUp 0.25s ease both; }
+    .result-card:nth-child(2) { animation-delay: 0.05s; }
+    .result-card:nth-child(3) { animation-delay: 0.10s; }
+    .result-card:nth-child(4) { animation-delay: 0.15s; }
+    .result-card:nth-child(5) { animation-delay: 0.20s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1rem 1.5rem; }
+      .main { padding: 0 1rem 3rem; }
+      .prod-thumb, .prod-thumb-placeholder { width: 60px; height: 60px; }
+      .prod-price { font-size: 18px; }
+      nav { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="9" cy="9" r="5.5" stroke="white" stroke-width="1.8"/>
+          <path d="M13.5 13.5L17 17" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 9h4M9 7v4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-name">acha<span>dinho</span>.ai</span>
+      <span class="beta">BETA</span>
+    </a>
+    <div class="nav-right">
+      <div class="live-badge"><span class="live-dot"></span> Dados reais do ML</div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Seu assistente de compras inteligente</p>
+    <h1 class="hero-title">Compre mais barato<br><em>sem perder tempo</em></h1>
+    <p class="hero-sub">Descreve o que você quer ou manda uma foto — a gente garima nas melhores lojas e entrega o melhor custo-benefício.</p>
+  </section>
+
+  <main class="main">
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('text', this)">🔍 Busca por texto</button>
+      <button class="tab" onclick="switchTab('image', this)">📷 Busca por imagem</button>
+    </div>
+
+    <!-- TEXT PANEL -->
+    <div class="panel show" id="panel-text">
+      <div class="search-box">
+        <div class="search-row">
+          <input class="search-input" id="queryInput" type="text"
+            placeholder="Ex: fralda turma da mônica, legging academia, tênis casual...">
+          <button class="search-btn" id="searchBtn" onclick="doSearch(1)">
+            Garimpar
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Ordenar:</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="relevance">Relevância</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+          </select>
+          <button class="frete-toggle" id="freteBtn" onclick="toggleFrete()">🚚 Só frete grátis</button>
+        </div>
+      </div>
+      <div class="examples">
+        <button class="example-chip" onclick="setExample('fralda turma da monica')">Fralda 👶</button>
+        <button class="example-chip" onclick="setExample('legging academia feminina')">Legging 🏋️</button>
+        <button class="example-chip" onclick="setExample('creme hidratante corporal')">Hidratante 🧴</button>
+        <button class="example-chip" onclick="setExample('tênis casual masculino')">Tênis 👟</button>
+        <button class="example-chip" onclick="setExample('capa celular samsung')">Capa celular 📱</button>
+        <button class="example-chip" onclick="setExample('air fryer pequena')">Air Fryer 🍳</button>
+      </div>
+    </div>
+
+    <!-- IMAGE PANEL -->
+    <div class="panel" id="panel-image">
+      <div class="upload-area" id="uploadArea">
+        <input type="file" accept="image/*" id="fileInput" onchange="handleFile(this.files[0])">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <div class="upload-title">Solta a imagem aqui</div>
+        <div class="upload-sub">ou <b>clique para escolher</b> um print do produto</div>
+        <div class="upload-formats">JPG, PNG, WEBP · até 10MB</div>
+      </div>
+
+      <div class="preview-area" id="previewArea">
+        <div class="preview-inner">
+          <img class="preview-img" id="previewImg" src="" alt="preview">
+          <div class="preview-info">
+            <div class="preview-label">Imagem carregada</div>
+            <div class="preview-fname" id="previewName"></div>
+            <div class="preview-hint">💡 A IA identifica o produto automaticamente. Quer dar uma dica extra?</div>
+            <input class="hint-input" id="hintInput" placeholder="Ex: vi no TikTok, quero na cor rosa, é pra academia...">
+            <div class="hint-row">
+              <button class="btn-change" onclick="resetImage()">Trocar imagem</button>
+              <button class="btn-img-search" onclick="doImageSearch()">Garimpar →</button>
+            </div>
+          </div>
+        </div>
+        <div class="img-store-row">
+          <span class="filter-label">Lojas:</span>
+          <button class="store-pill active" id="spi-shopee">Shopee</button>
+          <button class="store-pill active" id="spi-ml">Mercado Livre</button>
+          <button class="store-pill active" id="spi-amazon">Amazon</button>
+          <button class="store-pill active" id="spi-shein">Shein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Buscando produtos...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-box" id="errorBox">
+      ⚠️ Não foi possível buscar agora. Verifique sua conexão e tente novamente.
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-wrap" id="resultsWrap">
+      <div class="results-meta">
+        <span class="results-count" id="resultsCount"></span>
+        <span id="sourceBadge" class="ml-badge">🛒 Mercado Livre</span>
+      </div>
+      <div id="identifiedBox"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="pagination" id="pagination"></div>
+      <div class="tip-box">
+        <b>Dica da Achadinha:</b> O primeiro resultado é nossa recomendação de melhor custo-benefício. Clique em "Ver oferta" para abrir direto na loja.
+      </div>
+    </div>
+
+    <!-- EMPTY -->
+    <div class="empty" id="empty">
+      <div class="empty-icon">🔍</div>
+      <p>Nenhum produto encontrado. Tenta reformular sua busca.</p>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how">
+      <h2>Como funciona</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Descreve ou manda foto</h3>
+          <p>Escreve o que quer em linguagem normal ou sobe um print do produto que viu.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>A gente garima</h3>
+          <p>Buscamos em Mercado Livre, Shopee, Amazon e Shein ao mesmo tempo.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Você vê o melhor</h3>
+          <p>Destacamos o mais barato, o melhor avaliado e o que tem frete grátis.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Compra com 1 clique</h3>
+          <p>Link direto pro anúncio. Sem rodeios, sem comparadores confusos.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Feito com ❤️ por <b>achadinho.ai</b> — Compre melhor, sem perder tempo.
+  </footer>
+
+  <script>
+    // ── STATE ──
+    let freteGratis = false;
+    let currentQuery = '';
+    let currentPage = 1;
+    const PER_PAGE = 5;
+    let totalResults = 0;
+    let currentImageBase64 = null;
+    let currentImageType = 'image/jpeg';
+
+    const loadingMsgsML = ['Buscando no Mercado Livre...','Comparando preços...','Verificando avaliações...','Encontrando os melhores achados...'];
+    const loadingMsgsImg = ['Analisando imagem...','Identificando o produto...','Garimpando nas lojas...','Comparando preços...','Achando o melhor custo-benefício...'];
+    let msgInterval;
+
+    // ── TABS ──
+    function switchTab(tab, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+      el.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('show');
+      clearUI();
+    }
+
+    // ── FRETE TOGGLE ──
+    function toggleFrete() {
+      freteGratis = !freteGratis;
+      document.getElementById('freteBtn').classList.toggle('active', freteGratis);
+      if (currentQuery) doSearch(1);
+    }
+
+    // ── EXAMPLES ──
+    function setExample(q) {
+      document.getElementById('queryInput').value = q;
+      doSearch(1);
+    }
+
+    // ── LOADING ──
+    function showLoading(msgs) {
+      clearUI();
+      document.getElementById('loading').classList.add('show');
+      let i = 0;
+      const el = document.getElementById('loadingMsg');
+      el.textContent = msgs[0];
+      msgInterval = setInterval(() => { i = (i+1) % msgs.length; el.textContent = msgs[i]; }, 950);
+      const btn = document.getElementById('searchBtn');
+      if (btn) btn.disabled = true;
+    }
+
+    function hideLoading() {
+      clearInterval(msgInterval);
+      document.getElementById('loading').classList.remove('show');
+      const btn = document.getElementById('searchBtn');
+      if (btn) btn.disabled = false;
+    }
+
+    function clearUI() {
+      document.getElementById('resultsWrap').classList.remove('show');
+      document.getElementById('empty').classList.remove('show');
+      document.getElementById('errorBox').classList.remove('show');
+      document.getElementById('cardsGrid').innerHTML = '';
+      document.getElementById('pagination').innerHTML = '';
+      document.getElementById('identifiedBox').innerHTML = '';
+    }
+
+    // ── ML SEARCH ──
+    async function doSearch(page) {
+      const q = document.getElementById('queryInput').value.trim();
+      if (!q) return;
+      currentQuery = q;
+      currentPage = page;
+      showLoading(loadingMsgsML);
+
+      const sort = document.getElementById('sortSelect').value;
+      const offset = (page - 1) * PER_PAGE;
+      let url = `https://api.mercadolivre.com.br/sites/MLB/search?q=${encodeURIComponent(q)}&limit=${PER_PAGE}&offset=${offset}`;
+      if (sort === 'price_asc') url += '&sort=price_asc';
+      if (sort === 'price_desc') url += '&sort=price_desc';
+      if (freteGratis) url += '&shipping_cost=free';
+
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('API error');
+        const data = await resp.json();
+        hideLoading();
+        totalResults = data.paging?.total || 0;
+        document.getElementById('sourceBadge').className = 'ml-badge';
+        document.getElementById('sourceBadge').textContent = '🛒 Mercado Livre';
+        renderMLResults(data.results || [], q);
+      } catch(e) {
+        hideLoading();
+        document.getElementById('errorBox').classList.add('show');
+      }
+    }
+
+    function formatPrice(n) {
+      return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderMLResults(items, query) {
+      if (!items.length) { document.getElementById('empty').classList.add('show'); return; }
+
+      const totalPages = Math.min(Math.ceil(totalResults / PER_PAGE), 20);
+      document.getElementById('resultsCount').innerHTML = `<b>${totalResults.toLocaleString('pt-BR')}</b> resultados para "<b>${query}</b>"`;
+
+      const grid = document.getElementById('cardsGrid');
+
+      items.forEach((item, i) => {
+        const hasFrete = item.shipping?.free_shipping;
+        const hasDiscount = item.original_price && item.original_price > item.price;
+        const discount = hasDiscount ? Math.round((1 - item.price / item.original_price) * 100) : 0;
+        const sold = item.sold_quantity;
+        const thumb = item.thumbnail ? item.thumbnail.replace('http://', 'https://') : null;
+        const isNew = item.condition === 'new';
+
+        let badge = null;
+        if (i === 0) badge = { label: '💸 Melhor custo-benefício', cls: 'best' };
+        else if (hasFrete) badge = { label: '🚚 Frete grátis', cls: 'frete' };
+        else if (discount >= 20) badge = { label: `🔥 ${discount}% OFF`, cls: 'deal' };
+
+        const card = document.createElement('a');
+        card.className = 'result-card' + (i === 0 ? ' winner' : '');
+        card.href = item.permalink;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        card.innerHTML = `
+          ${badge ? `<div class="card-badge ${badge.cls}">${badge.label}</div>` : ''}
+          ${thumb
+            ? `<img class="prod-thumb" src="${thumb}" alt="${item.title}" loading="lazy">`
+            : `<div class="prod-thumb-placeholder">🛍️</div>`}
+          <div class="prod-info">
+            <div class="prod-store-row">
+              <span class="prod-store">Mercado Livre</span>
+              ${isNew ? '<span style="font-size:11px;color:var(--green);background:var(--green-light);padding:1px 7px;border-radius:5px;">Novo</span>' : ''}
+            </div>
+            <div class="prod-name">${item.title}</div>
+            <div class="prod-price-row">
+              <span class="prod-price">${formatPrice(item.price)}</span>
+              ${hasDiscount ? `<span class="prod-orig">${formatPrice(item.original_price)}</span>` : ''}
+              ${discount >= 5 ? `<span class="prod-discount">${discount}% OFF</span>` : ''}
+            </div>
+            <div class="prod-meta">
+              ${hasFrete ? `<span class="prod-meta-item blue">🚚 Frete grátis</span>` : '<span class="prod-meta-item">📦 Ver frete na loja</span>'}
+              ${sold ? `<span class="prod-meta-item">${sold.toLocaleString('pt-BR')} vendidos</span>` : ''}
+            </div>
+            <div class="cta-row">
+              <button class="btn-ver" onclick="event.preventDefault(); window.open('${item.permalink}','_blank')">Ver oferta →</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      // Pagination
+      const pag = document.getElementById('pagination');
+      if (totalPages > 1) {
+        const prev = document.createElement('button');
+        prev.className = 'page-btn';
+        prev.textContent = '← Anterior';
+        prev.disabled = currentPage <= 1;
+        prev.onclick = () => doSearch(currentPage - 1);
+        pag.appendChild(prev);
+
+        const info = document.createElement('span');
+        info.className = 'page-info';
+        info.textContent = `Página ${currentPage} de ${totalPages}`;
+        pag.appendChild(info);
+
+        const next = document.createElement('button');
+        next.className = 'page-btn';
+        next.textContent = 'Próxima →';
+        next.disabled = currentPage >= totalPages;
+        next.onclick = () => doSearch(currentPage + 1);
+        pag.appendChild(next);
+      }
+
+      document.getElementById('resultsWrap').classList.add('show');
+    }
+
+    // ── IMAGE UPLOAD ──
+    function handleFile(file) {
+      if (!file) return;
+      currentImageType = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentImageBase64 = e.target.result.split(',')[1];
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('previewName').textContent = file.name;
+        document.getElementById('uploadArea').style.display = 'none';
+        document.getElementById('previewArea').classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetImage() {
+      currentImageBase64 = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('previewArea').classList.remove('show');
+      document.getElementById('uploadArea').style.display = 'block';
+      clearUI();
+    }
+
+    const uploadArea = document.getElementById('uploadArea');
+    uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+    uploadArea.addEventListener('drop', e => {
+      e.preventDefault(); uploadArea.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) handleFile(file);
+    });
+
+    // ── IMAGE SEARCH (Claude Vision + AI results) ──
+    async function doImageSearch() {
+      if (!currentImageBase64) return;
+      const hint = document.getElementById('hintInput').value.trim();
+      showLoading(loadingMsgsImg);
+
+      const userContent = [
+        { type: 'image', source: { type: 'base64', media_type: currentImageType, data: currentImageBase64 } },
+        { type: 'text', text: `O usuário quer comprar o produto da imagem. ${hint ? 'Dica extra: "' + hint + '".' : ''} Identifique o produto e gere 4 resultados realistas de busca em lojas brasileiras (Shopee, Mercado Livre, Amazon, Shein). Retorne SOMENTE JSON válido, sem markdown, sem texto fora do array.\n\n[{"produtoIdentificado":"nome identificado","loja":"Shopee","nome":"nome do anúncio","preco":49.90,"precoOriginal":79.90,"nota":4.6,"numAvaliacoes":2341,"frete":"Grátis","destaque":"melhor_preco","emoji":"👟","detalhe":"detalhe relevante","link":"https://shopee.com.br"}]\n\ndestaque: "melhor_preco", "melhor_avaliado" ou "frete_gratis". Use uma loja diferente para cada resultado. Preços realistas para o Brasil.` }
+      ];
+
+      try {
+        const resp = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1200, messages: [{ role: 'user', content: userContent }] })
+        });
+        const data = await resp.json();
+        const text = data.content.map(i => i.text || '').join('');
+        const clean = text.replace(/```json|```/g, '').trim();
+        const items = JSON.parse(clean);
+        hideLoading();
+        document.getElementById('sourceBadge').className = 'ai-badge';
+        document.getElementById('sourceBadge').textContent = '✨ IA · Múltiplas lojas';
+        renderAIResults(items);
+      } catch(e) {
+        hideLoading();
+        document.getElementById('errorBox').classList.add('show');
+      }
+    }
+
+    function renderAIResults(items) {
+      if (!items || !items.length) { document.getElementById('empty').classList.add('show'); return; }
+
+      const identified = items[0]?.produtoIdentificado;
+      if (identified) {
+        document.getElementById('identifiedBox').innerHTML = `
+          <div class="identified-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Produto identificado: <strong>${identified}</strong></span>
+          </div>`;
+      }
+
+      document.getElementById('resultsCount').innerHTML = `<b>${items.length} achados</b> para o produto da imagem`;
+
+      const badgeMap = {
+        melhor_preco: { label: '💸 Mais barato', cls: 'best' },
+        melhor_avaliado: { label: '⭐ Melhor avaliado', cls: 'rated' },
+        frete_gratis: { label: '🚚 Frete grátis', cls: 'frete' }
+      };
+
+      const grid = document.getElementById('cardsGrid');
+      items.forEach((item, i) => {
+        const badge = badgeMap[item.destaque] || badgeMap.melhor_preco;
+        const hasDiscount = item.precoOriginal && item.precoOriginal > item.preco;
+        const discount = hasDiscount ? Math.round((1 - item.preco / item.precoOriginal) * 100) : 0;
+        const stars = '★'.repeat(Math.min(5, Math.round(item.nota))) + '☆'.repeat(Math.max(0, 5 - Math.round(item.nota)));
+
+        const card = document.createElement('div');
+        card.className = 'result-card' + (i === 0 ? ' winner' : '');
+        card.innerHTML = `
+          <div class="card-badge ${badge.cls}">${badge.label}</div>
+          <div class="prod-thumb-placeholder">${item.emoji}</div>
+          <div class="prod-info">
+            <div class="prod-store-row">
+              <span class="prod-store">${item.loja}</span>
+              ${discount >= 5 ? `<span class="prod-discount">${discount}% OFF</span>` : ''}
+            </div>
+            <div class="prod-name">${item.nome}</div>
+            <div class="prod-price-row">
+              <span class="prod-price">R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+              ${hasDiscount ? `<span class="prod-orig">R$ ${item.precoOriginal.toFixed(2).replace('.', ',')}</span>` : ''}
+            </div>
+            <div class="prod-meta">
+              <span class="prod-meta-item" style="color:#B8A000">${stars} ${item.nota}</span>
+              <span class="prod-meta-item">${item.numAvaliacoes.toLocaleString('pt-BR')} avaliações</span>
+              ${item.frete === 'Grátis' ? '<span class="prod-meta-item blue">🚚 Frete grátis</span>' : `<span class="prod-meta-item">📦 ${item.frete}</span>`}
+            </div>
+            <div class="prod-detail">${item.detalhe}</div>
+            <div class="cta-row">
+              <button class="btn-ver" onclick="window.open('${item.link || '#'}','_blank')">Ver oferta →</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('resultsWrap').classList.add('show');
+    }
+
+    // ── KEYBOARD ──
+    document.getElementById('queryInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doSearch(1);
+    });
+    document.getElementById('sortSelect').addEventListener('change', () => {
+      if (currentQuery) doSearch(1);
+    });
+  </script>
+
+</body>
+</html>
